@@ -90,7 +90,7 @@ void setup() {
 void draw() {
   background(255, 255, 255);
 
-  if (record) beginRecord(SVG, "frame-####.svg");
+  if (record) beginRecord(SVG, "solstice-2025-####.svg");
 
   pushMatrix();
   translate(width / 2.0, height / 2.0);
