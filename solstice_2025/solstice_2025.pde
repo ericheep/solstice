@@ -11,6 +11,7 @@ int numAnchors = 500;
 float octave = 1;
 float speed = 100;
 float rotation = 0;
+int strokeWeight = 1;
 
 float thickness = 1000;
 float radius = 100;
@@ -20,30 +21,31 @@ float minArcDistance = 0.25;
 boolean record = false;
 
 void setup() {
-  size(660, 900);
-
+  //size(660, 900);
+  fullScreen();
+  
   initUnfoldings();
 
   cp5 = new ControlP5(this);
   cp5.addSlider("setNumUnfoldings")
     .setPosition(10, 10)
-    .setRange(2, 7)
+    .setRange(2, 15)
     .setColorLabel(0)
     .setValue(3);
   ;
 
   cp5.addSlider("setNumWavies")
     .setPosition(10, 20)
-    .setRange(2, 100)
+    .setRange(2, 40)
     .setColorLabel(0)
-    .setValue(30);
+    .setValue(1);
   ;
 
   cp5.addSlider("setRadius")
     .setPosition(10, 30)
     .setRange(1, 500)
     .setColorLabel(0)
-    .setValue(150);
+    .setValue(59);
   ;
 
   cp5.addSlider("setOctave")
@@ -55,14 +57,14 @@ void setup() {
 
   cp5.addSlider("setThickness")
     .setPosition(10, 50)
-    .setRange(100, 800)
+    .setRange(1, 800)
     .setColorLabel(0)
     .setValue(250);
   ;
 
   cp5.addSlider("setArcDistanceScalar")
     .setPosition(10, 60)
-    .setRange(0.0, 10.0)
+    .setRange(0.0, 40.0)
     .setColorLabel(0)
     .setValue(1.0);
   ;
@@ -80,18 +82,26 @@ void setup() {
     .setColorLabel(0)
     .setValue(0);
   ;
+  
+    cp5.addSlider("setStrokeWeight")
+    .setPosition(10, 90)
+    .setRange(1, 8)
+    .setColorLabel(0)
+    .setValue(0);
+  ;
+
 
   setNumWavies(numWavies);
 
   noFill();
-  stroke(0);
+  strokeWeight(9);
 }
 
 void draw() {
-  background(255, 255, 255);
+  background(0, 0, 0);
 
   if (record) beginRecord(SVG, "solstice-2025-####.svg");
-
+  stroke(255, 255, 255);
   pushMatrix();
   translate(width / 2.0, height / 2.0);
   rotate(rotation);
@@ -163,6 +173,10 @@ void setMinArcDistance(float d) {
   for (Unfolding unfolding : unfoldings) {
     unfolding.setMinArcDistance(d);
   }
+}
+
+void setStrokeWeight(int w) {
+  strokeWeight(w);
 }
 
 void keyPressed() {
